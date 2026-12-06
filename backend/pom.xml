@@ -21,6 +21,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <!-- Dependencies -->
   <dependencies>
     <!-- Spring Boot Web -->
     <dependency>
@@ -37,14 +38,22 @@
     </dependency>
   </dependencies>
 
+  <!-- Build Configuration -->
   <build>
+    <!-- Source Directory (Application code) -->
     <sourceDirectory>src</sourceDirectory>
+
+    <!-- Resource Directory -->
     <resources>
         <resource>
             <directory>src/resources</directory>
         </resource>
     </resources>
+    
+    <!-- Test Directory (Unit tests) -->
     <testSourceDirectory>test</testSourceDirectory>
+
+    <!-- Plugins Configuration -->
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>

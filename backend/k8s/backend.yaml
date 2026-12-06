@@ -1,9 +1,10 @@
 apiVersion: apps/v1
+# Define the backend deployment
 kind: Deployment
 metadata:
   name: backend
 spec:
-  replicas: 3
+  replicas: 3 # number of pods to run
   selector:
     matchLabels: { app: backend }
   template:
@@ -11,9 +12,10 @@ spec:
       labels: { app: backend }
     spec:
       containers:
+      # Define the backend container
         - name: backend
           image: ghcr.io/ralexander-dev/cen4802-backend:latest
-          imagePullPolicy: Always
+          imagePullPolicy: Always # always pull the latest image
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -28,6 +30,7 @@ spec:
             requests: { cpu: 100m, memory: 256Mi }
             limits: { memory: 512Mi }
 ---
+# Define the backend service
 apiVersion: v1
 kind: Service
 metadata:
@@ -35,5 +38,5 @@ metadata:
 spec:
   selector: { app: backend }
   ports:
-    - port: 8080
-      targetPort: 8080
+    - port: 8080 # service port
+      targetPort: 8080 # container port

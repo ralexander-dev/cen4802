@@ -3,7 +3,7 @@ import model.Project;
 import java.util.List;
 /*
   Validator class
-  Defines configuration constants and validation methods for the DMS project
+  Defines configuration constants and input validation methods for the DMS project
 */
 public class Validator {
   public static int MAX_TITLE_LEN = 200;
