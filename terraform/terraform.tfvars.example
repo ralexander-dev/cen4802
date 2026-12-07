@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) to override defaults.
+# kube_context       = "minikube"
+# namespace          = "cen4802"
+# backend_image      = "ghcr.io/ralexander-dev/cen4802-backend:latest"
+# backend_replicas   = 3
+# enable_pod_monitor = true
