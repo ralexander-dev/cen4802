@@ -28,7 +28,7 @@ class ValidatorTest {
         assertFalse(v.isValidTitleEntry(null), "Null title should be invalid"); // > Null title
         assertFalse(v.isValidTitleEntry(""), "Empty title should be invalid"); // > Empty title
         assertFalse(v.isValidTitleEntry("   "), "Whitespace title should be invalid"); // > Whitespace title
-        assertFalse(v.isValidTitleEntry("a".repeat(201)), "Title with more than 200 characters should be invalid"); // > Title > 200 characters
+        assertFalse(v.isValidTitleEntry("b".repeat(201)), "Title with more than 200 characters should be invalid"); // > Title > 200 characters
     }
 
     // @ Tests for valid title entries
