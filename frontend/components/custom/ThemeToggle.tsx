@@ -2,16 +2,19 @@
 import { useTheme } from "next-themes";
 import { SunIcon, MoonIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
 
 // theme toggle button for switching between light and dark modes using next-themes.
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // false on the server and during hydration, true afterwards.
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   // Render an invisible Button placeholder until mounted so SSR and the initial
   // client render produce the same DOM structure (<button>), avoiding hydration mismatch.
