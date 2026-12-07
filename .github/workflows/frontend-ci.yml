@@ -1,0 +1,90 @@
+name: Frontend CI
+
+# Trigger on push to main branch, pull requests to main branch, and manual dispatch
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'frontend/**', '.github/workflows/frontend-ci.yml' ]
+  pull_request:
+    branches: [ main ]
+    paths: [ 'frontend/**', '.github/workflows/frontend-ci.yml' ]
+  workflow_dispatch:
+
+# Workflow permissions
+permissions:
+  contents: read
+  packages: write
+
+# Jobs to run in the workflow
+jobs:
+  # Lint and build the frontend
+  build-and-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      # Checkout the repository code
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  # Build and push the Docker image
+  docker-image:
+    needs: build-and-lint
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout the repository code
+      - uses: actions/checkout@v6
+
+      # Set up QEMU for multi-platform builds
+      - uses: docker/setup-qemu-action@v4
+
+      # Set up Docker Buildx
+      - uses: docker/setup-buildx-action@v4
+
+      # Log in to GitHub Container Registry
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Generate image tags and labels
+      - name: Generate image tags and labels
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}-frontend
+          tags: |
+            type=sha
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      # Build and push the Docker image
+      - name: Build and push image
+        uses: docker/build-push-action@v7
+        with:
+          context: frontend
+          file: frontend/Dockerfile.prod
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
