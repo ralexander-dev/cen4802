@@ -72,8 +72,11 @@ desktop.ini
 # Terraform
 # =============================================================================
 .terraform/
+tfplan
+*.tfplan
 *.tfstate
 *.tfstate.*
 crash.log
 *.tfvars
 !terraform.tfvars.example
+.dev/
