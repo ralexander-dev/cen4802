@@ -29,6 +29,18 @@
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
 
+    <!-- Spring Boot Actuator (for monitoring and management) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+
+    <!-- Micrometer Prometheus Registry (for Prometheus metrics) -->
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-registry-prometheus</artifactId>
+    </dependency>
+
       <!-- JUnit 5 -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -49,7 +61,7 @@
             <directory>src/resources</directory>
         </resource>
     </resources>
-    
+
     <!-- Test Directory (Unit tests) -->
     <testSourceDirectory>test</testSourceDirectory>
 
